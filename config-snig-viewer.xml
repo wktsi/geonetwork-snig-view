@@ -16,21 +16,23 @@
 	                       opacity="1">
 	      <ows:Title>OpenStreetMap
 	      </ows:Title>
-	    </ows-context:Layer>    
-        <ows-context:Layer 
-        	name="{type=wmts,name=NASA-B1C1-WGS84_WMercator}" hidden="false" opacity="1" group="Background layers">
+	    </ows-context:Layer>
+        <ows-context:Layer
+                name="{type=wmts,name=Ortos_All}" hidden="false" opacity="1" group="Background layers">
             <ows:Title>Ortofotos</ows:Title>
-            <ows-context:Server service="urn:ogc:serviceType:WMS">
-                <ows-context:OnlineResource 
-                		xlink:href="https://cartografia.dgterritorio.gov.pt/bluemarble-wm/service"/>
+            <ows-context:Server service="urn:ogc:serviceType:WMTS">
+                <ows-context:OnlineResource
+                                xlink:href="https://cartografia.dgterritorio.gov.pt/ortos/service"/>
             </ows-context:Server>
         </ows-context:Layer>
-	    <ows-context:Layer name="{type=stamen,name=terrain}"
+		<!--
+		<ows-context:Layer name="{type=stamen,name=terrain}"
 	                       group="Background layers"
 	                       hidden="true"
 	                       opacity="1">
-	      <ows:Title>Stamen Terrain</ows:Title>
-	    </ows-context:Layer>      
+	    	<ows:Title>Stamen Terrain</ows:Title>
+		</ows-context:Layer>
+		-->
     </ows-context:ResourceList>
 </ows-context:OWSContext>
 
