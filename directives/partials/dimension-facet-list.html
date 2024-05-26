@@ -46,11 +46,11 @@
 	       class="gn-facet gn-facet-{{f['@label']}}"
 	       data-ng-show="f.category && isDisplayed(f)">
 
-	    <h4 data-gn-collapsible="fLvlCollapse[fLabel]">
+	    <h4 data-gn-collapsible="fLvlCollapse[fLabel]" class="with-info">
 	      <i class="fa fa-fw" data-ng-class="fLvlCollapse[fLabel] ? 'fa-angle-left' : ''"></i>
 	      {{'hvd' | translate}}
-	      <a href="/default/files/documentos/hvd.pdf" target="_blank" rel="noopener noreferrer" class="gn-search-facet-info-btn"><i class="fa fa-info-circle"></i></a>
 	    </h4>
+	    <a href="/default/files/documentos/hvd.pdf" target="_blank" rel="noopener noreferrer" class="gn-search-facet-info-btn"><i class="fa fa-info-circle"></i></a>
 	    <div data-gn-facet-dimension-category="f.category"
 	         data-category-key="fLabel"
 	         data-params="params"
