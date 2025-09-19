@@ -28,7 +28,15 @@
         </a>
       </li>
       <li data-ng-show="!layout.isEditMode">
+        <!--
         <a data-gn-active-tb-item="catalog.search#/map"
+           title="{{'makeYourMap' | translate}}">
+          <span data-translate="">makeYourMap</span>
+        </a>
+        -->
+        <!-- Open SNIG Viewer -->
+        <a href="/scalargis/mapa/snig" target="_blank"
+           data-ng-mouseenter="updateSNIGMapViewerLinkUrl($event)"
            title="{{'makeYourMap' | translate}}">
           <span data-translate="">makeYourMap</span>
         </a>

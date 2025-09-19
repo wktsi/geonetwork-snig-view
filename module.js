@@ -422,7 +422,39 @@
                content: '<div>' + urls + '</div>'
             }); 
         	
-        }        
+        },
+      	/** SNIG */
+        addMdLayerToSNIGMap: function (link, md) {	
+          var config = {
+             uuid: md?md.getUuid():null,
+             type: link.protocol.indexOf('WMTS') > -1 ? 'wmts' : 'wms',
+             url: $filter('gnLocalized')(link.url) || link.url
+           };
+ 
+          if (link.name && link.name !== '') {
+            config.name = link.name;
+            config.group = link.group;
+            // Related service return a property title for the name
+          } else if (link.title) {
+            config.name = $filter('gnLocalized')(link.title) || link.title;
+          }
+		  
+		  var elem = document.createElement("a");
+		  var params = {};
+		  //if (config.uuid) params["metadataUUID"] = config.uuid;
+		  if (config.url) params["serviceUrl"] = config.url;
+		  if (config.type) params["serviceType"] = config.type;
+		  var qstring = new URLSearchParams(params).toString()
+		  var url = "/mapa/catalogos";
+		  if (qstring) url = url + '?' + qstring;
+		  elem.href = url;
+		  elem.target = "_blank";
+		  document.body.appendChild(elem);
+		  elem.click();
+		  document.body.removeChild(elem);
+		  
+		  return;
+        }
       };
       
       $scope.getDowloadLinks = getDowloadLinks;            
