@@ -155,6 +155,10 @@
 	    			  values.push({ 'type': 'WMS', 'url': links[i]});
 	    		  } else if (links[i].toLowerCase().indexOf('wmts') > -1) {
 	    			  values.push({ 'type': 'WMTS', 'url': links[i]});
+	    		  } else if (links[i].toLowerCase().indexOf('ogc api') > -1 && links[i].toLowerCase().indexOf('maps') > -1) {
+	    			  values.push({ 'type': 'OGC API - Maps', 'url': links[i]});
+	    		  } else if (links[i].toLowerCase().indexOf('ogc api') > -1 && links[i].toLowerCase().indexOf('tiles') > -1) {
+	    			  values.push({ 'type': 'OGC API - Tiles', 'url': links[i]});
 	    		  }
 	    	  }
     	  }
@@ -175,12 +179,27 @@
 	        		  values.push({ 'type': 'WCS', 'url': links[i]});    			  
 	    		  } else if (links[i].toLowerCase().indexOf('atom') > -1) {
 	    			  values.push({ 'type': 'ATOM', 'url': links[i]});
+	    		  } else if (links[i].toLowerCase().indexOf('ogc api') > -1 && links[i].toLowerCase().indexOf('features') > -1) {
+	    			  values.push({ 'type': 'OGC API - Features', 'url': links[i]});
+	    		  } else if (links[i].toLowerCase().indexOf('ogc api') > -1 && links[i].toLowerCase().indexOf('coverages') > -1) {
+	    			  values.push({ 'type': 'OGC API -  Coverages', 'url': links[i]});
 	    		  }
 	    	  }
     	  }
     	  
     	  return values;    	  
       };
+      
+      var getDGTCentroDadosLink = function (links) {
+		if (links && links.length) {
+			var lnk = links.find(l => l.toLowerCase().indexOf('cdd.dgterritorio.gov.pt') > -1);
+			if (lnk) {
+				console.log(lnk.split('|')[2]);
+				return lnk.split('|')[2];
+			}
+		}
+		return;
+	  }
         
 
       $scope.modelOptions = angular.copy(gnGlobalSettings.modelOptions);
@@ -364,7 +383,11 @@
         			var links = md.linksTree[k];
         			
                 	for(var i=0;i<links.length;i++) {
-                		if (links[i].url.toLowerCase().indexOf('wms-c') > -1) {
+						if (links[i].protocol.toLowerCase().indexOf('ogc api') > -1 && links[i].protocol.toLowerCase().indexOf('maps') > -1) {
+							allLinks.push({ 'type': 'OGC API - Maps', 'url': links[i].url });
+						} else if (links[i].protocol.toLowerCase().indexOf('ogc api') > -1 && links[i].protocol.toLowerCase().indexOf('tiles') > -1) {
+							allLinks.push({ 'type': 'OGC API - Tiles', 'url': links[i].url });
+                		} else if (links[i].url.toLowerCase().indexOf('wms-c') > -1) {
                 			allLinks.push({ 'type': 'WMS-C', 'url': links[i].url });
                 		} else if (links[i].url.toLowerCase().indexOf('wms') > -1) {
                 			allLinks.push({ 'type': 'WMS', 'url': links[i].url });
@@ -397,7 +420,11 @@
 	        		var links = md.linksTree[k];
 	        		
 	        		for(var i=0;i<links.length;i++) {
-		        		if (links[i].url.toLowerCase().indexOf('zip') > -1) {
+						if (links[i].protocol.toLowerCase().indexOf('ogc api') > -1 && links[i].protocol.toLowerCase().indexOf('features') > -1) {
+							allLinks.push({ 'type': 'OGC API - Features', 'url': links[i].url });
+						} else if (links[i].protocol.toLowerCase().indexOf('ogc api') > -1 && links[i].protocol.toLowerCase().indexOf('coverages') > -1) {
+							allLinks.push({ 'type': 'OGC API - Coverages', 'url': links[i].url });
+		        		} else if (links[i].url.toLowerCase().indexOf('zip') > -1) {
 		        			allLinks.push({ 'type': 'Ficheiro', 'url': links[i].url });
 		        		} else if (links[i].url.toLowerCase().indexOf('wfs') > -1) {
 		        			allLinks.push({ 'type': 'WFS', 'url': links[i].url });
@@ -459,6 +486,7 @@
       
       $scope.getDowloadLinks = getDowloadLinks;            
       $scope.getViewLinks = getViewLinks;
+      $scope.getDGTCentroDadosLink = getDGTCentroDadosLink;
       
       // Load WMS layers as TileWMS
       gnViewerSettings.singleTileWMS = false;      

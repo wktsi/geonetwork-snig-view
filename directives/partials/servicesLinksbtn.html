@@ -1,8 +1,16 @@
 <div class="snig-md-services-links">
+	<div data-ng-show="getDGTCentroDadosLink(md.link)">
+	  <a class="gn-md-metadata-btn"
+	  		data-ng-href="{{getDGTCentroDadosLink(md.link)}}"
+	   		target="_blank" title="Centro de Dados">
+	    <span data-translate="">Centro de Dados</span>&nbsp;<i class="fa fa-external-link"></i>
+	  </a>
+	</div>
+
 	<div data-ng-show="getViewLinks(md.link).length > 0">
 	  <a class="gn-md-metadata-btn"
 	          data-ng-click="resultviewFns.showViewLinks(md)"
-	          title="{{'viewServiceLink' | translate}} de Visualização (WMS, WMS-C, WMTS)">
+	          title="{{'viewServiceLink' | translate}} de Visualização (WMS, WMS-C, WMTS, OGC API)">
 	    	<span class="fa fa-map"></span>
 	  </a>
 	</div>
@@ -10,7 +18,7 @@
 	<div data-ng-show="getDowloadLinks(md.link).length > 0">
 	  <a class="gn-md-metadata-btn"
 	          data-ng-click="resultviewFns.showDownloadLinks(md)"
-	          title="{{'viewServiceLink' | translate}} de descarregamento (Ficheiro, WFS, WCS, ATOM)">
+	          title="{{'viewServiceLink' | translate}} de descarregamento (Ficheiro, WFS, WCS, ATOM, OGC API)">
 	    	<span class="fa fa-download"></span>
 	  </a>
 	</div>
